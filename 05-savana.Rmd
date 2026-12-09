@@ -1,0 +1,80 @@
+# Validating vegetation conditions: Savana (VIR)
+
+## Case study introduction {#savana-introduction}
+
+Savana Island is an uninhabited island located approximately 3.5 km off the west coast of St. Thomas in the U.S. Virgin Islands. It is an ecologically significant site that supports a dense forest dominated by fan palm (*Coccothrinax barbadensis*). Conservation teams are working to holistically restore Savana's fragmented ecosystem by removing invasive species and improving seabird breeding habitat. Recovering Savana's seabird populations will increase nutrient cycling between the island's terrestrial and adjacent aquatic ecosystems, benefiting both island and marine communities.
+
+Conservation teams also aim to support the recovery of the endangered Virgin Islands tree boa (*Chilabothrus granti*) by introducing a population to Savana. In summer 2026, conservation teams completed an operation to eradicate invasive black rats (*Rattus rattus*) from the island, removing a key predator that would threaten the survival of introduced tree boas. Pending the confirmation of successful eradication, conservation teams may now assess the feasibility of introducing tree boas to Savana. A successful introduction will rely on a strong understanding of vegetation conditions on the island. Remote sensing data products, such as those provided in *Island Vital Signs*, can help practitioners assess vegetation conditions at potential release sites.
+
+In 2026, conservation practitioners visited Savana to conduct field surveys that supported ecological monitoring. One of their tasks included collecting photos from monitoring points along the island's only access trail. They compared these photos to *Island Vital Signs* data to gain a better understanding of how to interpret *Island Vital Signs* data for Savana. The photo transect results from Savana are available as a Leaflet map here: <https://island-conservation.github.io/savana/satellite-validation-map/sat_validation_map.html>.
+
+The remaining sections in this chapter describe repeatable methods that conservation teams can use to validate *Island Vital Signs* data through photo observations. In Section \@ref(savana-field-workflow), we describe the field methods used by a conservation team working on Savana to capture photos from a cross-island transect that covered a range of canopy cover, MSAVI2, and NDMI values. These field methods can be repeated at other island sites around the world. In Section \@ref(savana-qgis-workflow), we explain how to compare the photos to model-predicted values for canopy cover, productivity, and vegetation moisture from *Island Vital Signs* using the open source geospatial analysis software, QGIS.
+
+## Case study objectives {#savana-objectives}
+
+1. Use photo validation to characterize the vegetation community on Savana and match *Island Vital Signs*-derived values for vegetation moisture, vegetation productivity, and tree canopy cover to on-the-ground vegetation conditions.
+
+## Workflow: Capturing photos for IVS data validation {#savana-field-workflow}
+
+The conservation team on Savana took 2–3 photos at 19 sites along a single transect on Savana Island in summer 2026. At each photo site, they captured photos facing opposite directions (e.g., approximately north and south or approximately east and west), as well as a photo of the forest canopy, when applicable. They also recorded the GPS location of each set of photos, so that they could later match the photos to *Island Vital Signs* data.
+
+Savana is an island that is logistically challenging to access due to dense vegetation and steep terrain. As a result, the team chose to establish their photo sites along the only accessible trail on the island. The trail covers a range of *Island Vital Signs*-predicted values for canopy cover, MSAVI2, and NDMI, providing an opportunity to capture photos of the vegetation conditions at different combinations of metric values.
+
+```{r echo=FALSE, label="savana-photo-transect", out.width='100%', fig.align='center', fig.cap='Model-predicted values for canopy cover, MSAVI2, and NDMI from *Island Vital Signs* on Savana Island. Brighter colors (yellow and green) represent higher values, while darker colors (blue and purple) represent lower values for each vegetation metric. The photo transect points (yellow dots) covered a range of values for each vegetation metric.'}
+knitr::include_graphics("images/figure5.3.1_savana_photo_transect.png")
+```
+
+These methods are repeatable at other islands, though they may need to be modified to account for island-specific conservation objectives and conditions. For example, if an island is highly mosaicked with a lot of variation in the vegetation community across the island, practitioners may want to consider establishing multiple transects so that they can investigate a range of vegetation conditions. Similarly, if an island is highly seasonal, practitioners may want to consider repeated visits to photo monitoring points at different times of year to better understand how vegetation conditions change temporally. *Island Vital Signs* data only represent the mean annual value for a vegetation metric, thus minimizing the effects of seasonality on trend estimation.
+
+## Workflow: Visualizing photo validation data with QGIS {#savana-qgis-workflow}
+
+This section describes how to use QGIS to identify *Island Vital Signs*-predicted values for canopy cover, vegetation moisture, and productivity for photo collection points. Like the field methods above, the workflow in this section is a generic workflow that is repeatable for other islands within the *Island Vital Signs* dataset. This workflow requires access to a program that can save data as .csv files, such as Microsoft Excel, and the open-source software, QGIS. We describe each step in the workflow but recommend that users are at least somewhat familiar with QGIS before following the steps described in this section.
+
+**(1) Set-up**
+
+1. Save the GPS coordinates for the photo points as a CSV (comma separate values) file where each row represents a unique point, and latitude and longitude are columns. For example:
+
+    | Point ID | Latitude | Longitude |
+    |----------|----------|-----------|
+    | 1        | 18.34256 | -65.0797  |
+    | 2        | 18.34229 | -65.0791  |
+
+2. Download the canopy cover, vegetation moisture, and productivity raster stacks for the study island from Module 1: 'Annual Values' on *Island Vital Signs*. Section \@ref(downloading-data) provides instructions on how to download the data. Save the downloaded raster stacks to a project folder.
+3. Open a new project in QGIS. In the Browser panel on the left side of the screen, locate 'XYZ Tiles' and expand it. Double-click on 'OpenStreetMap' to add the basemap to the project.
+4. Add the raster stacks from *Island Vital Signs* to the project. Select Data Source Manager from the toolbar above the Browser window. Use the Browser tab within Data Source Manager to navigate to the project folder. Select and add a raster stack to the project by double clicking on the file. Upload the raster stacks for all three vegetation metrics to the QGIS project.
+5. Add the GPS locations for the photo points to the project. From the menu bar at the top of the screen, select Layer > Add Layer > Add Delimited Text. Next to File name, select the button '…' and navigate to where the CSV file created in step (1) is saved on your device. Under File Format, make sure 'CSV (comma separated values)' is selected. Expand Geometry Definition and select 'point coordinates'. Next to X field, select the column for Longitude. Next to Y field, select the column for Latitude. Next to Geometry CRS, select 'EPSG:4326 – WGS 84.' Click Add.
+
+**(2) Visualize canopy cover, productivity, and vegetation moisture values:**
+
+1. Change the symbology for the Tree Cover Stack layer by right clicking on the layer in the Layer tree and selecting Properties > Symbology. Change the render type to 'Singleband pseudocolor.' Change the band to the last band in the stack, which should be the final year in the available time series for that vegetation metric on that island. For Savana, the last band in the tree cover stack is 'Band 39: tcc_2024.' Change the color ramp to your preferred color scheme (we recommend 'Viridis' because it is a color-blind friendly palette). Click Apply.
+2. Repeat the step above for the NDMI Stack and MSAVI2/EVI/NDVI Stack layers. For each layer, change the band to represent the last year in the time series (for Savana, 2024) and change the color ramp to your preferred color scheme.
+3. Be sure to note the legend for each layer in the Layer, including the minimum and maximum values for pixels in the raster. If you are using the Viridis color ramp, bright colors will represent larger (maximum) values, while dark colors will represent lower (minimum) values.
+
+```{r echo=FALSE, label="savana-qgis-legend", out.width='45%', fig.align='center', fig.cap='Screenshot from QGIS. The Layer tree shows the minimum and maximum value for each raster stack layer loaded into QGIS. The scale for each vegetation metric will be different. For Savana, NDMI values range from approximately 0.001–0.51, MSAVI2 values range from approximately 0.02–0.67, and tree canopy cover values range from approximately 0.06–68.96. Each layer uses the Virdis color ramp, so that yellow represents higher values and purple represents lower values.'}
+knitr::include_graphics("images/figure5.4.1_savana_qgis_legend_screenshot.png")
+```
+
+**(3) Identify vegetation metric values at photo validation points.**
+
+1. For each vegetation metric raster stack, extract the band for the last year in the time series. Open the processing toolbox by selecting Processing > Toolbox from the toolbar at the top of the screen. Search the processing toolbox for the tool 'Rearrange Bands (Raster Conversion).' Starting with the NDMI Stack, use these inputs and then run the tool.
+
+    + Input layer: NDMI Stack
+    + Band number: band representing the last year in the time series. For the NDMI stack for Savana, this is 'Band 41: ndmi_2024.'
+    + Converted: Save the layer to file using a name such as 'savana_ndmi_year.' Replace the name of your island in the file name.
+
+2. Repeat step (1) with the TreeCover Stack and MSAVI2/EVI/NDVI Stack.
+3. Optional: Change the color ramp for each extracted band by right clicking on the layer and selecting Properties > Symbology. Change the render type to 'singleband pseudocolor' and select your preferred color ramp.
+4. Extract NDMI values for each point from their raster layers. Right click on the points layer with the photo coordinates and select Open Attribute Table. Open the field calculator by selecting the field calculator button (represented by an abacus symbol) or using Ctrl + I. Use the inputs described in the list below and select Apply.
+
+    + Output field name: ndmi
+    + Output field type: Decimal (double)
+    + Expression: `raster_value(selected layer, 1, $geometry)`
+
+    > When inserting the expression, be sure to use the Expression Builder in the middle of the window to select the correct raster layer name. Expand 'Map Layers' and select the extracted ndmi band layer by double clicking on it. This will insert the correct value for the layer name.
+
+5. Repeat step (4) for tree cover and MSAVI2/EVI/NDV layers.
+6. Examine the productivity, vegetation moisture, and tree cover values for each photo point. Compare the values to photos collected at each point.
+
+```{r echo=FALSE, label="savana-qgis-attribute-table", out.width='100%', fig.align='center', fig.cap='Screenshot from QGIS. Attribute table showing MSAVI2, NDMI, and tree canopy cover (tree cover, or tcc) values for seven example photo observation points on Savana Island, U.S. Virgin Islands. The visible layers are the coordinates for the photo observation points and canopy cover values for 2024.'}
+knitr::include_graphics("images/figure5.4.2_savana_gqis_attribute_table_screenshot.png")
+```

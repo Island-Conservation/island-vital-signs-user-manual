@@ -1,19 +1,42 @@
-# Use Case Studies
+# Use Case Studies: Introduction
 
-Coming soon...
+## Introduction
 
-## Validating vegetation conditions: Savana (VIR)
+Data from *Island Vital Signs* have been used to support a range of conservation decision-making on islands around the world. Based on engagement with current and potential end-users, we have identified a variety of realized and potential applications of the data.
 
-Coming soon...
+**Validated uses for long-term monitoring:**
 
-## Monitoring vegetation growth: Lehua (USA)
++ **Monitoring forest change:** Tracking areas of forest recovery and loss.
++ **Establishing a pre-eradication dataset:** Characterizing the vegetation community prior to the eradication of an invasive species, as a way of tracking before-after ecosystem changes.
 
-Coming soon...
+**Validated uses for supporting restoration actions:**
 
-## Detecting regime shifts: Macquarie (AUS)
++ **Managing wildlife habitat:** Identifying priority areas for habitat management, such as the removal of invasive or overgrown vegetation, or planting of native species.
++ **Rewilding:** Identifying optimal capture and/or release sites for translocated animals based on locations of suitable habitat or areas where restoration has been prioritized.
++ **Selecting monitoring or restoration sites:** Locating areas that should be prioritized for monitoring, surveying, or conducting restoration work during field operations.
 
-Coming soon...
+**Potential future applications:**
 
-## Prioritizing habitat management: Española (ECU)
++ **Tracking vegetation changes following the reintroduction of native species:** Characterizing how the vegetation community has changed following the reintroduction of ecosystem engineers, such as giant tortoises, and other extirpated native fauna.
++ **Tracking vegetation resilience:** Identifying areas where vegetation conditions are not likely to change over the long-term, despite climate oscillations and other environmental disturbances.
++ **Assisting with eradication efforts:** Identify areas where eradication efforts should be concentrated, based on a combination of vegetation trend data and knowledge about species habitat and occupancy.
 
-Coming soon...
+Over the next few sections, we describe several case studies that use *Island Vital Signs* data within conservation decision-making frameworks. For each case study, we also describe workflows for interpreting the data and include steps to analyze and visualize the data using open-source analytical software, such as [QGIS](https://qgis.org/download/) and [R](https://www.r-project.org/?language=english). If you are new to QGIS or R, we recommend starting with [this QGIS tutorial](https://docs.qgis.org/3.44/en/docs/training_manual/index.html) or [this R tutorial](https://r-crash-course.github.io/01-rstudio-intro/) prior to working through the workflow steps.
+
+We briefly describe the case studies included in this user manual in the sections below. We then provide more details on each case study within the chapters that follow. To learn more about the Savana and Española case studies, please visit our [ArcGIS Story Map](https://arcg.is/bruv00).
+
+## Savana Island, U.S. Virgin Islands
+
+A conservation team working on Savana Island in the Caribbean used a photo transect to link *Island Vital Signs* data to on-the-ground observations of the vegetation community. After confirming how model-predicted vegetation metric values correspond with vegetation conditions on Savana, the team is prepared to use the data to help with future conservation projects on the island, including monitoring ecosystem change following the eradication of black rats (*Rattus rattus*).
+
+## Lehua Island, Hawaiʻi, United States of America
+
+Following the removal of European rabbits (*Oryctolagus cuniculus*) from Lehua Island in 2006, ground surveys and anecdotal observations indicated that vegetation cover had expanded on the island. *Island Vital Signs* data showed the same increasing trend in productivity, particularly along the southern edge of the island, confirming that *Island Vital Signs* data can track changes within an island's vegetation community following the eradication of an invasive herbivore.
+
+## Macquarie Island, Australia (Section coming soon)
+
+Teams examining *Island Vital Signs* data for a 23-year time series on Macquarie Island, Australia, found that divergent patterns in vegetation moisture and productivity corresponded with a known period of dieback in an endemic cushion plant and expansion of grassland on the island's upland plateau, suggesting the ability to detect vegetation regime shifts using *Island Vital Signs* data.
+
+## Isla Española, Ecuador (Section coming soon)
+
+After feral goats were removed from Española in the 1970's, woody shrubs rapidly expanded across the island, causing a shift from savanna to shrubland. *Island Vital Signs* data have guided restoration decision-making on the island by helping conservation teams identify the best locations to remove woody vegetation to benefit the critically endangered waved albatross (*Phoebastria irrorata*).
