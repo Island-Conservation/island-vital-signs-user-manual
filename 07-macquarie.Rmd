@@ -1,0 +1,263 @@
+# Detecting regime shifts: Macquarie (AUS)
+
+## Case study introduction {#macquarie-introduction}
+
+Macquarie Island is a remote island located in the Southern Ocean, approximately 1500 km south of Tasmania, Australia. It supports a diverse plant and animal community that includes several endemic species that are uniquely adapted to sub-Antarctic conditions, such as royal penguins (*Eudyptes schlegeli*) and the critically endangered Macquarie azorella (*Azorella macquariensis*). Conservation goals on Macquarie Island include improving the quality of seabird breeding habitat through restoration of the island's vegetation community, which was historically damaged by introduced herbivores (i.e., goats *Capra hircus*, removed in 1957; black rats *Rattus rattus*, house mice *Mus musculus*, and European rabbits *Oryctolagus cuniculus*, eradicated 2011) and currently faces threats from a rapidly changing climate.
+
+Long-term monitoring on Macquarie Island suggests that a regime shift has occurred in the vegetation community on the island's high-altitude plateau, following a landscape-wide dieback of Azorella due to disease and changing climatic conditions ([Bergstrom et al. 2015](https://besjournals.onlinelibrary.wiley.com/doi/10.1111/1365-2664.12436), [Dickson et al. 2021](https://onlinelibrary.wiley.com/doi/10.1111/aec.12958), [Fitzgerald et al. 2021](https://onlinelibrary.wiley.com/doi/10.1111/aec.13015)). [Wails et al. (2026)](https://www.researchsquare.com/article/rs-10554051/v1) reports that the loss of Azorella and subsequent expansion of grassland could be detected using *Island Vital Signs* data by examining divergent trends in vegetation moisture (NDMI) and productivity (NDVI) across the island. *Island Vital Signs* data indicate changes in the vegetation community across nearly all of Macquarie Island in 1999–2025. These changes were primarily driven by increases in NDMI as the structure of the vegetation community changed, especially in higher elevations where Azorella was dominant. In contrast, *Island Vital Signs* detected signals of increasing productivity in only some parts of the island (i.e., NDVI remaining relatively stable throughout most pixels), likely because increases in NDVI from the expansion of grasslands offset declines in NDVI from the dieback of Azorella.
+
+## Case study objectives {#macquarie-objectives}
+
+1. Identify where NDMI changed on the island across the time series.
+2. Identify where NDVI changed on the island across the time series.
+3. Quantify the area of the island showing a directional change in NDMI or NDVI across the time series.
+4. Identify where NDMI and NDVI had different trends.
+
+## Workflow: Visualizing change using Island Vital Signs {#macquarie-ivs-workflow}
+
+This section demonstrates how to visualize change in NDMI and NDVI on Macquarie Island using the online web application, *Island Vital Signs*. The only technical requirement for this section is a stable internet connection that allows access to *Island Vital Signs*.
+
+**(1) Set-up:**
+
+1. Access the Island Vital Signs application at: <https://islandconservation-island-vital-signs.share.connect.posit.cloud/>
+
+**(2) Visualizing accumulated change in NDMI (vegetation moisture):**
+
+1. Navigate to the '2. Change Over Time' module. In the module, make the following selections to see accumulated change in NDMI on Macquarie across the full time series:
+
+    + Island: Macquarie (Australia)
+    + Metric: NDMI
+    + Trend Type: Fulltime
+    + Probability Level: 85%
+    + Change Type: Accumulated
+
+2. Once you have made the selections, click 'Load map' to generate a map that displays the data. On the map, slide the grey slider bar back and forth to compare the number of pixels that were modeled (viewed by moving the grey slider bar all the way to the right) versus the number of pixels where the model predicts that there is at least an 85% probability of a directional trend (HPDI > 85%; viewed by moving the grey slider bar all the way to the left). You may notice that there are only minor differences between the maps, with some areas along the coastline missing in the map on the right. We will explore the reason for this in more detail below.
+3. Move the grey slider bar all the way to the left to view only the pixels with at least an 85% probability of a directional trend (HPDI > 85%). We will focus on this map when visualizing the data. Notice how some pixels along the coastline are missing (i.e., the cells are blank) from this map. Pixels where the model estimated < 85% probability of a directional change are masked (i.e., hidden) from the map. This tells us that the model is certain about a directional change in NDMI across *most* of the island; however, the model does not confidently detect directional change in NDMI along the coastline.
+4. Next, note the legend on the bottom right side of the map. On this map, brown pixels indicate an increasing trend in NDMI and blue pixels indicate a decreasing trend in NDMI. You should notice that nearly all pixels on the map of Macquarie are brown, with a few exceptions. This suggests that NDMI is increasing across most of the island from 1999–2025.
+5. Finally, zoom in on the map to investigate spatial patterns of change in NDMI on Macquarie. You may notice areas with darker colored pixels, particularly in the interior of the northern and southern ends of the island. These areas have greater change in NDMI from 1999–2025, relative to other parts of the island.
+6. Click on a pixel to view the predicted change plots for that location on Macquarie. The plots will show an increasing trend in NDMI.
+
+```{r echo=FALSE, label="macquarie-ivs-ndmi-change", out.width='100%', fig.align='center', fig.cap='Screenshot from *Island Vital Signs* showing accumulated change in NDMI on Macquarie Island from 1999–2025. Nearly all pixels show a positive change (i.e., increasing trend), reflecting increasing vegetation moisture.'}
+knitr::include_graphics("images/figure7.3.1_macquarie_ivs_ndmi_change.png")
+```
+
+**(3) Visualizing accumulated change in NDVI (productivity):**
+
+1. Continuing with the '2. Change Over Time' module, make the following selections to see accumulated change in NDVI on Macquarie across the full time series:
+
+    + Island: Macquarie (Australia)
+    + Metric: NDVI
+    + Trend Type: Fulltime
+    + Probability Level: 85%
+    + Change Type: Accumulated
+
+2. Once you have made the selections, click 'Load map' to generate a map that displays the data. On the map, slide the grey slider bar back and forth to compare the number of pixels that were modeled (viewed by moving the grey slider bar all the way to the right) versus the number of pixels where the model predicts that there is at least an 85% probability of a directional trend (HPDI > 85%; viewed by moving the grey slider bar all the way to the left). You should notice a large difference in the number of pixels displayed on each map, with fewer pixels displayed on the map on the right.
+3. Move the grey slider bar all the way to the left to view only the pixels with at least an 85% probability of a directional trend (HPDI > 85%). We will focus on this map when visualizing the data. Notice how many of the displayed pixels are located along the coastline, and most of the pixels in the interior of the island are masked from view. This suggests that the model is confident about a directional change in NDVI for only a few areas on the island, particularly along the coastline.
+4. Next, note the legend on the bottom right side of the map. As with the NDMI maps, brown pixels indicate an increasing trend in NDVI. Blue pixels indicate a decreasing trend. Zoom in on the map to view spatial patterns in NDVI trends. You may notice that most areas with increasing NDVI are along the coast. The few areas with decreasing NDVI are in the interior of the southern end of the island.
+5. Click on one of the pixels to view the predicted change plots for that location on Macquarie. For brown pixels, the plots will show an increasing overall trend in NDVI. For blue pixels, the plot will show a decreasing overall trend in NDVI.
+
+```{r echo=FALSE, label="macquarie-ivs-ndvi-change", out.width='100%', fig.align='center', fig.cap='Screenshot from *Island Vital Signs* showing accumulated change in NDVI on Macquarie Island from 1999–2025. A large difference between the number of pixels modeled (left side) versus the number of pixels displayed (right side) indicates model uncertainty about directional change in many areas on the island.'}
+knitr::include_graphics("images/figure7.3.2_macquarie_ivs_ndvi_change.png")
+```
+
+**(4) Quantify the area of Macquarie Island with a directional NDMI change:**
+
+1. Navigate to the '3. Classified Change' module. In the module, make the following selections to see where NDMI has increased on Macquarie across the full time series:
+
+    + Island: Macquarie (Australia)
+    + Metric: NDMI
+    + Question: Where is this metric increasing?
+    + Probability Level: 85%
+
+2. Once you have made the selections, click 'Load map' to generate a map that displays the data. The map will display areas where the model predicts at least 85% probability of an increasing trend in NDMI.
+3. Look at the information box below the map and note the area shown. Notice that NDMI increased within 127 km^2^ of the island.
+4. Continuing with the same module, change your selections to see where NDMI has decreased on Macquarie across the full time series:
+
+    + Island: Macquarie (Australia)
+    + Metric: NDMI
+    + Question: Where is this metric decreasing?
+    + Probability Level: 85%
+
+5. Once you have made the selections, click 'Load map' to regenerate the map so that it displays the selected data. The map will display areas where the model predicts at least 85% probability of a decreasing trend in NDMI.
+6. Look at the information box below the map and note the area shown. Notice that NDMI decreased within < 1 km^2^ of the island. All of these pixels include the island's coastline.
+
+```{r echo=FALSE, label="macquarie-ivs-ndmi-increase", out.width='100%', fig.align='center', fig.cap='Screenshot from *Island Vital Signs* showing areas where NDMI increased on Macquarie Island from 1999–2025. NDMI increased across most of the island during the full time series.'}
+knitr::include_graphics("images/figure7.3.3_macquarie_ivs_ndmi_increase.png")
+```
+
+**(5) Quantify the area of Macquarie Island with a directional NDVI change:**
+
+1. Continuing with the '3. Classified Change' module, make the following selections to see where NDVI has increased on Macquarie across the full time series:
+
+    + Island: Macquarie (Australia)
+    + Metric: NDVI
+    + Question: Where is this metric increasing?
+    + Probability Level: 85%
+
+2. Once you have made the selections, click 'Load map' to generate a map that displays the data. The map will display areas where the model predicts at least 85% probability of an increasing trend in NDVI.
+3. Look at the information box below the map and note the area shown. Notice that NDVI increased within 5.66 km^2^ of the island.
+4. Continuing with the same module, change your selections to see where NDVI has decreased on Macquarie across the full time series:
+
+    + Island: Macquarie (Australia)
+    + Metric: NDVI
+    + Question: Where is this metric decreasing?
+    + Probability Level: 85%
+
+5. Once you have made the selections, click 'Load map' to regenerate the map so that it displays the selected data. The map will display areas where the model predicts at least 85% probability of a decreasing trend in NDVI.
+6. Look at the information box below the map and note the area shown. Notice that NDVI decreased within < 1 km^2^ of the island. All of these pixels are located in the interior of the island's southern end.
+
+```{r echo=FALSE, label="macquarie-ivs-ndvi-decrease", out.width='100%', fig.align='center', fig.cap='Screenshot from *Island Vital Signs* showing areas where NDVI decreased on Macquarie Island from 1999–2025. NDVI decreased in only a few areas in the interior of the southern end of the island.'}
+knitr::include_graphics("images/figure7.3.4_macquarie_ivs_ndvi_decrease.png")
+```
+
+**(6) Compare two areas on Macquarie:**
+
+1. Return to the '2. Change Over Time' module. Use the module to look at the full time, accumulated trend (85%) for NDMI and NDVI on Macquarie.
+2. Find two pixels on the NDMI and NDVI maps for Macquarie that are in approximately the same location and compare accumulated change in NDVI and NDMI. One example is the pixel located at -54.5235, 158.915 (latitude, longitude), where accumulated change in NDVI is 0.06 and accumulated change in NDMI is 0.15.
+3. You should notice that for many of the pixels with a directional trend for NDMI (i.e., there is a pixel that can be selected on the map where HPDI > 85%), there is no directional trend for NDVI (i.e., there is no equivalent pixel that can be selected on the map where HPDI > 85%).
+
+```{r echo=FALSE, label="macquarie-ivs-pixel-loc", out.width='100%', fig.align='center', fig.cap='Screenshot from *Island Vital Signs* showing the approximate location of a pixel at -54.5235, 158.915 (latitude, longitude) on Macquarie Island.'}
+knitr::include_graphics("images/figure7.3.5_macquarie_ivs_pixel_loc.png")
+```
+
+**(7) Interpretation:**
+
+By visualizing data in the *Island Vital Signs* application, we were able to notice that NDMI increased across most of the island from 1999–2025, with the greatest change happening in the interior of the island. These areas of greatest change in NDMI largely align with areas where Azorella grows on Macquarie (see [Bergstrom et al. 2015](https://besjournals.onlinelibrary.wiley.com/doi/10.1111/1365-2664.12436)). In contrast, the model only detected a directional change in NDVI for some pixels, particularly along the coast. Some of these areas of change in NDMI and NDVI aligned (such as at the pixel in the workflow above); however, in many areas where NDMI increased, there was no change in NDVI.
+
+## Workflow: Visualizing change using QGIS {#macquarie-qgis-workflow}
+
+This section demonstrates how to visualize data for Macquarie Island from *Island Vital Signs* using the open-source spatial analysis software, QGIS. This workflow requires access to QGIS. We describe each step in the workflow but recommend that users are at least somewhat familiar with QGIS.
+
+**(1) Set-up:**
+
+1. Download the NDMI ACCUMULATED Change and NDVI ACCUMULATED Change raster stacks for Macquarie from the '2. Change Over Time' module on *Island Vital Signs* (see Section \@ref(module-2-change-over-time) for instructions on how to do this). Save them to a project folder.
+2. Open a new project in QGIS. In the Browser panel, locate 'XYZ Tiles' and expand it. Double-click on 'OpenStreetMap' to add the basemap to the project.
+3. Use the Data Source Manager to add the raster stacks downloaded from *Island Vital Signs* to the project. Select Data Source Manager from the toolbar above the Browser window on the left side of the screen. Use the Browser tab within Data Source Manager to navigate to the project folder. Select and add a raster stack to the project by double clicking on the file. Upload both raster stacks to the QGIS project.
+
+**(2) Visualize accumulated change in NDMI across the full time series:**
+
+1. Change the symbology for the NDMI ACCUMULATED Change layer by right clicking on the layer in the Layer tree and selecting Properties > Symbology.
+2. Change the render type to 'Singleband pseudocolor.' Change the band to the band labeled 'change_fulltime_prob85' (this is likely Band 04 for Macquarie). Change the color ramp to your preferred color scheme (we recommend 'Viridis' because it is a color-blind friendly palette). Click 'Apply.' The layer now only displays pixels where the model predicts at least 85% probability of a directional change in NDMI across the full time series.
+3. Be sure to note the legend, including the minimum and maximum values for pixels in the raster. If you are using the Viridis color ramp, bright colors will represent larger (maximum) values, while dark colors will represent lower (minimum) values.
+4. Zoom in on the map to investigate spatial patterns of change in NDMI on Macquarie. You may notice areas with larger, positive accumulated change values, particularly in the interior of the island. These areas have greater change in NDMI from 1999–2025, relative to other parts of the island.
+
+```{r echo=FALSE, label="macquarie-qgis-ndmi-change", out.width='100%', fig.align='center', fig.cap='Screenshot from QGIS. Accumulated change in NDMI on Macquarie Island, Australia from 1999–2025. Brighter colors represent areas with greatest increases in NDMI. Dark colors represent areas where NDMI decreased.'}
+knitr::include_graphics("images/figure7.4.1_macquarie_qgis_ndmi_accumulated_change.png")
+```
+
+**(3) Examine the distribution of accumulated change in NDMI across the full time series:**
+
+1. Right click on the NDMI ACCUMULATED layer again and go to Properties > Transparency. Under 'Additional NoData value' add '-9999' so that QGIS understands that any pixels with these values are masked from the raster and should not be included when computing raster statistics. Click 'Apply.'
+2. Select Histogram from the left pane. Click 'Compute Histogram.' Set min/max style for the band labeled 'change_fulltime_prob85.' Select Prefs/Actions and under Visibility, select 'Show selected band.'
+3. The generated histogram shows the frequency of values within pixels where the model predicts at least 85% probability of a directional change. You should notice that nearly all values are positive, reaffirming our observation of increasing NDMI across most of the island across the full time series. Most of the observations of accumulated change in NDMI are between 0.05–0.24.
+
+```{r echo=FALSE, label="macquarie-qgis-ndmi-histogram", out.width='80%', fig.align='center', fig.cap='Screenshot from QGIS. Histogram showing the distribution of values in the accumulated change raster for NDMI on Macquarie across the full time series, 1999–2025. Nearly all values are positive, and most values are between 0.05–0.24.'}
+knitr::include_graphics("images/figure7.4.2_macquarie_ndmi_histogram.png")
+```
+
+**(4) Visualize accumulated change in NDVI across the full time series:**
+
+1. Change the symbology for the NDVI ACCUMULATED Change layer by right clicking on the layer in the Layer tree and selecting Properties > Symbology.
+2. Change the render type to 'Singleband pseudocolor.' Change the band to the band labeled 'change_fulltime_prob85' (this is likely Band 04 for Macquarie). Change the color ramp to your preferred color scheme (we recommend 'Viridis' because it is a color-blind friendly palette). Click 'Apply.' The layer now only displays pixels where the model predicts at least 85% probability of a directional change in NDVI across the full time series.
+3. Be sure to note the legend, including the minimum and maximum values for pixels in the raster. If you are using the Viridis color ramp, bright colors will represent larger (maximum) values, while dark colors will represent lower (minimum) values.
+4. Zoom in on the map to investigate spatial patterns of change in NDVI on Macquarie. You may notice that there are fewer pixels on this map, relative to the map showing accumulated change in NDMI. This means that the model did not predict at least 85% probability of directional change in NDVI for most of the island.
+
+```{r echo=FALSE, label="macquarie-qgis-ndvi-change", out.width='100%', fig.align='center', fig.cap='Screenshot from QGIS. Accumulated change in NDVI on Macquarie Island, Australia from 1999–2025. Brighter colors represent areas with greatest increases in NDVI. Dark colors represent areas where NDVI decreased.'}
+knitr::include_graphics("images/figure7.4.3_macquarie_qgis_ndvi_accumulated_change.png")
+```
+
+**(5) Examine the distribution of accumulated change in NDVI across the full time series:**
+
+1. Right click on the NDVI ACCUMULATED layer again and go to Properties > Transparency. Under 'Additional NoData value' add '-9999' so that QGIS understands that any pixels with these values are masked from the raster and should not be included when computing raster statistics. Click 'Apply.'
+2. Select Histogram from the left pane. Click 'Compute Histogram.' Set min/max style for the band labeled 'change_fulltime_prob85.' Select Prefs/Actions and under Visibility, select 'Show selected band.'
+3. The generated histogram shows the frequency of values within pixels where the model predicts at least 85% probability of a directional change. You should notice fewer overall values relative to the histogram for accumulated change in NDMI (i.e., the y-axis is smaller). Most of the observations of accumulated change in NDVI are between 0.07–0.15.
+
+```{r echo=FALSE, label="macquarie-qgis-ndvi-histogram", out.width='80%', fig.align='center', fig.cap='Screenshot from QGIS. Histogram showing the distribution of values in the accumulated change raster for NDVI on Macquarie across the full time series, 1999–2025. Nearly all values are positive, and most values are between 0.07–0.15.'}
+knitr::include_graphics("images/figure7.4.4_macquarie_qgis_ndvi_histogram.png")
+```
+
+**(6) Compare two areas on Macquarie:**
+
+1. Create a shapefile that contains one point per pixel. We can create this by converting the first band (cell ID) in the NDMI and NDVI multiband raster stacks from a raster to a shapefile. Open the processing toolbox by selecting 'Processing' from the toolbar at the top of the screen, then selecting 'Toolbox.' Search for the tool 'Raster Pixels to Points (Vector Creation)'. Use these inputs and then run the tool:
+
+    + Raster layer: NDMI ACCUMULATED Change stack
+    + Band number: Band 01: cell_id
+    + Field name: VALUE
+    + Vector points: Save the layer as a shapefile using a name such as 'macquarie_cell_ids.' To save the layer to file, select the (…) button next to the text box field and select 'Save to File…'. Navigate to the location where you wish to save the file. Name the file using the "File Name" field. Save the file type as a shapefile (SHP file, \*.shp). Click Save.
+
+```{r echo=FALSE, label="macquarie-qgis-cell-ids", out.width='100%', fig.align='center', fig.cap='Screenshot from QGIS. Layer generated after running the Raster Pixels to Points tool. Each point in the layer represents a cell in the NDMI accumulated change raster stack for Macquarie.'}
+knitr::include_graphics("images/figure7.4.5_macquarie_qgis_cell_ids.png")
+```
+
+2. Extract the band that contains mean accumulated change in NDMI across the full time series. Search the processing toolbox for the tool 'Rearrange Bands (Raster Conversion).' Use these inputs and then run the tool:
+
+    + Input layer: NDMI ACCUMULATED Change stack
+    + Band number: Band 04: change_fulltime_prob85
+    + Converted: Save the layer using a name such as 'macquarie_ndmi_full85.'
+
+3. Repeat the step above to extract the band that contains mean accumulated change in NDVI across the full time series. Use the 'Rearrange Bands' tool again with these inputs and then run the tool:
+
+    + Input layer: NDVI ACCUMULATED Change stack
+    + Band number: Band 04: change_fulltime_prob85
+    + Converted: Save the layer using a name such as 'macquarie_ndvi_full85.'
+
+4. Extract values from the newly created NDMI raster layer for each point in the shapefile created in step 1. Search the processing toolbox for the 'Sample Raster Values' tool. Use these inputs and run the tool:
+
+    + Input layer: macquarie_cell_ids (shapefile created in step 1)
+    + Raster layer: macquarie_ndmi_full85 (raster created in step 2)
+    + Output column prefix: ndmi\_
+    + Sample: Save the layer using a name such as 'macquarie_ndmi_sample.'
+
+5. Repeat the step above to extract values from the newly created NDVI raster layer and add them to the sample file created in step 4. Use the 'Sample Raster Values' tool again. Use these inputs and run the tool:
+
+    + Input layer: macquarie_ndmi_sample (shapefile created in step 4)
+    + Raster layer: macquarie_ndvi_full85 (raster created in step 3)
+    + Output column prefix: ndvi\_
+    + Sample: Save the layer using a name such as 'macquarie_ndmi_ndvi_sample.'
+
+6. Right click on the layer created in step 5 ('macquarie_ndmi_ndvi_sample'). Select 'Open Attribute Table.' Double click on the NDVI column so that it orders the column in descending order (i.e., the largest values are at the top of the table and null values are at the bottom of the table). Scroll through the attribute table and compare values for NDMI and NDVI in each cell. Numeric values are the predicted accumulated change in the spectral index within that cell for the full time-series. Null values indicate that the model did not predict at least an 85% probability of a directional change in the spectral index within that cell. You should notice that there are few cells where there is a value for both NDMI *and* NDVI, meaning there are few locations where the model predicted a directional change in *both* spectral indices.
+7. Click on rows in the attribute table where there is predicted change in both NDMI and NDVI. You can select multiple rows at once by using the 'Ctrl' button on your keyboard. Drag the window for the attribute table to the side of your screen and examine the map of Macquarie. The cells selected in the attribute table will be highlighted yellow on the map of Macquarie.
+
+```{r echo=FALSE, label="macquarie-qgis-compare", out.width='100%', fig.align='center', fig.cap='Screenshot from QGIS. Attribute table for the merged layer containing sampled values from the layers in the NDMI and NDVI accumulated change raster stacks containing mean accumulated change values (probability = 85%) for the full time series. The attribute table is ordered so that NDVI values are in descending order. Selected rows show where a cell has values for both NDMI and NDVI, indicating that there is a model-predicted directional change in NDMI and NDVI at that location. Highlighted points (in yellow) correspond to the selected rows.'}
+knitr::include_graphics("images/figure7.4.6_macquarie_qgis_ndmi_ndvi_compare.png")
+```
+
+**(7) Quantify the proportion of the island with change signals:**
+
+1. We can find the area of Macquarie Island where there were signals of directional change for one or more of the spectral indices using pixel count-based band math. This means we will find the number of pixels where NDMI and/or NDVI increased during the full time series and then multiply the pixel count by the area of each pixel. To do this, we must first merge the extracted band layers for NDMI and NDVI created in part (6), steps 2 and 3. Search the processing toolbox for the 'GDAL Merge (Raster Miscellaneous)' tool. Use these inputs and run the tool:
+
+    + Input layers: macquarie_ndmi_full85 and macquarie_ndvi_full85 (rasters created in part (6), steps 2 and 3)
+    + Merged: Save the layer using a name such as 'macquarie_si_merged.'
+
+```{r echo=FALSE, label="macquarie-qgis-si-merged", out.width='100%', fig.align='center', fig.cap='Screenshot from QGIS. Layer that merges the extracted full time series (85% probability) bands from the accumulated change stacks for NDMI and NDVI.'}
+knitr::include_graphics("images/figure7.4.7_macquarie_qgis_si_merged.png")
+```
+
+2. Merging the rasters likely produces a raster where 0 is functioning as a No Data value, meaning the raster assigned the value 0 to cells where there are no data associated with the pixel (e.g., pixels that represent water). We can correct the value for these pixels using the raster calculator. Simultaneously, we also want to convert all cells in the raster with true accumulated change values to 1. This creates a uniform raster, which simplifies the pixel count-based area math. Search in the processing toolbox for the 'GDAL Raster calculator (Raster Miscellaneous)' tool. Use these inputs and run the tool:
+
+    + Input layer: macquarie_si_merged (raster layer created in step 1)
+    + Calculation in gdalnumeric syntax: A/A
+    + Set output NoData value: 0
+    + Calculated: Save the layer using a name such as 'macquarie_si_merged_uniform.'
+
+```{r echo=FALSE, label="macquarie-qgis-uniform", out.width='100%', fig.align='center', fig.cap='Screenshot from QGIS. In this layer, all pixels where there is a model-predicted directional change in NDMI and/or NDVI are given a value of 1, so that the raster contains only a single value.'}
+knitr::include_graphics("images/figure7.4.8_macquarie_qgis_uniform.png")
+```
+
+3. To find the area of a raster using pixel count-based area math, we need to know the area of each pixel in square meters. The rasters downloaded from *Island Vital Signs* use the EPSG:4326 – WGS 84 coordinate reference system, which is a geographic reference system that is based on latitude/longitude and expresses measurements in decimal degrees. In most cases, QGIS will use the same coordinate reference system when these rasters are uploaded to QGIS. To find the area of each pixel in meters, we need to ensure that the rasters we are using in QGIS are projected to a coordinate system that uses a linear measurement system, such as the UTM system. Search the processing toolbox for the 'Warp (reproject) (Raster Projections)' tool. Use these inputs and run the tool:
+
+    + Input layer: macquarie_si_merged_uniform (raster layer created in step 2)
+    + Source CRS: Project CRS
+    + Target CRS: Click Select CRS on the right side of the dropdown menu. Select Predefined CRS. Search for "EPSG:32757 – WGS 84 / UTM zone 57". This is the correct UTM zone for Macquarie Island. *Please note that if you are following these workflow steps for another island, you will need to select the correct UTM zone for that island. UTM zone 57 is correct for Macquarie Island but not likely to be correct for other islands. If you do not know the correct UTM zone for your island, [this map of the world UTM grid](https://hub.arcgis.com/datasets/esri::world-utm-grid/explore?location=1.933227%2C-1.142578%2C4) can help you find the correct UTM zone for other islands.*
+    + Reprojected: Save the layer using a name such as 'macquarie_si_merged_uniform_projected.'
+
+4. Finally, we can find the area of the raster by counting the number of pixels in the raster and multiplying the pixel count by the area of each pixel. Search the processing toolbox for the 'Raster Layers Unique Values Report (Raster Analysis)' tool. Use these inputs and run the tool:
+
+    + Input layer: macquarie_si_merged_uniform_projected (raster layer created in step 3)
+    + Unique values report: Save using a name such as 'macquarie_vegetation_change.'
+
+5. Navigate to the project folder and open the saved HTML document from step 4. Look at the calculated area. You should notice that the total area of change on Macquarie (either a directional change in NDMI, NDVI, or both) is 128,508,057.03 m^2^ (128.561 km^2^).
+
+**(8) Interpretation:**
+
+We used QGIS to visualize spatial patterns of change in NDMI and NDVI on Macquarie Island from 1999–2025 and examine the spread of accumulated change values for both spectral indices. We found that approximately 128 km^2^ had a directional change in NDMI and/or NDVI across the full time-series. We noticed from the computed histogram for accumulated change in NDMI that most values were positive. Examining the map of these values showed that NDMI increased across most of the island, with the greatest change happening in the interior of the island. These areas of greatest change in NDMI largely align with areas where Azorella grows on Macquarie (see [Bergstrom et al. 2015](https://besjournals.onlinelibrary.wiley.com/doi/10.1111/1365-2664.12436)). In contrast, few pixels on the island showed directional change in NDVI. While some pixels showed change in both NDMI and NDVI, many only showed a change in NDMI, meaning there were different trends in NDMI and NDVI (i.e., NDMI increased, while NDVI did not change).

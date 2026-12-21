@@ -1,0 +1,106 @@
+# Prioritizing habitat management: Española (ECU) {#prioritizing-habitat-management-espanola-ecu}
+
+## Case study introduction {#espanola-introduction}
+
+The waved albatross (*Phoebastria irrorata*) is a large, critically endangered seabird that spends most of its life at sea off the coasts of Ecuador, Peru, and Chile and returns to land once per year to breed. While a small population of birds breed on Isla de La Plata near mainland Ecuador, the rest of the species' population breeds on Isla Española, a 60 km^2^ uninhabited island located in the southeast part of the Galápagos archipelago. Thus, Española is a critical breeding site for the species ([Anderson et al. 2008](https://www.int-res.com/articles/esr2008/5/n005p185.pdf)).
+
+Since the mid-20^th^ century, Española has undergone rapid ecosystem change, transitioning from savanna to an ecosystem state dominated by woody shrubland. In the late 19^th^ century, feral goats were introduced onto the island, with devastating impacts for the island's vegetation community and native species. The goats severely degraded Española's vegetative community through intense grazing and browsing, leading to loss of habitat for imperiled native fauna such as the Española giant tortoise (*Chelonoidis hoodensis*). Goats also competed with tortoises for food ([Gibbs et al. 2014](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0110742)), further reducing a population that had already been depleted by overharvest in the 19^th^ century. By the 1960s, Española's giant tortoise population was nearly extinct, and the remaining individuals were removed from the island to be taken into a captive-breeding program.
+
+In the 1970s, conservation teams eradicated goats from Española as part of the effort to restore the island's native ecosystem. The eradication, combined with the loss of Española's tortoise population, left the island without a major population of large herbivores. In their absence, the vegetation has quickly rebounded. However, decades of grazing and browsing by goats have shifted the vegetation community so that vegetation growth is dominated by woody shrubs that outcompete native grasses ([Gibbs et al. 2014](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0110742)). While the woody shrubs are native to the Galápagos, a shrub-dominated state is not the natural ecosystem steady state for the island.
+
+As shrubland has rapidly expanded on Española, woody shrubs have encroached on the open, sparsely vegetated areas that waved albatross use as breeding habitat. Conservation teams working on Española have found that nearly two-thirds of the island's albatross population breed near dense shrub thickets, which limit their access to the breeding grounds and may entangle both adults and chicks. In 2024, the teams agreed to pursue habitat management actions to benefit waved albatross breeding on the island.
+
+To maximize their conservation impact, the team chose areas near known albatross colonies where vegetation was the densest and most likely to restrict albatross from safely accessing their breeding grounds. Using a combination of *Island Vital Signs* vegetation trend data, local observations, and monitoring data, they identified 80 locations to prioritize for restoration. At each restoration site, the team manually cut back and removed woody vegetation within 50 x 20 m plots, creating centralized takeoff and landing locations for the albatrosses, known as *pistas* or "runways." These *pistas* provide over 50% of the interior nesting albatross population on Española with an access point within 500 m of their breeding site.
+
+Over the next few sections, we will describe how the teams used the *Island Vital Signs* web application to support decision-making, including identifying areas where vegetation was densest and increasing at a rapid rate, relative to the rest of the island.
+
+## Case study objectives {#espanola-objectives}
+
+1. Evaluate how vegetation growth has increased on the island over time, using MSAVI2 as an index for vegetation growth.
+2. Identify where MSAVI2 is currently greatest on the island.
+3. Identify where the greatest change in MSAVI2 has occurred on the island.
+4. Identify where MSAVI2 is increasing the fastest.
+
+## Workflow: Visualizing vegetation conditions using Island Vital Signs {#espanola-ivs-workflow}
+
+This section demonstrates how to visualize data for Isla Española in *Island Vital Signs*. The only technical requirement for this section is a stable internet connection that allows access to the online web application for *Island Vital Signs*.
+
+**(1) Set-up:**
+
+1. Access the Island Vital Signs application at: <https://islandconservation-island-vital-signs.share.connect.posit.cloud/>
+
+**(2) Visualizing change in MSAVI2 between endpoints of the time series:**
+
+1. Navigate to the module '1. Annual Values.' In the module, make the following selections to compare MSAVI2 values on Española at the start and end of the time series:
+
+    + Island: Española (Ecuador)
+    + Metric: MSAVI2
+    + Select a Year (Left): 1990
+    + Select a Year (Right): 2024
+
+2. Once you have made the selections, click 'Load map' to generate a map that displays the data. On the map, slide the grey slider bar back and forth to compare model-predicted annual averages between 1990 and 2024. All pixels on the left side of the grey slider bar show model-predicted MSAVI2 values for 1990. All pixels on the right side of the grey slider bar show model-predicted MSAVI2 values for 2024.
+3. Move the grey slider bar all the way to the right to view the entire island in 1990. Take note of the legend on the bottom right corner of the map. You should notice that most pixels appear to be a color that represents modeled MSAVI2 values between 0 and 0.2. Click on some of the pixels to view the modeled MSAVI2 value for that pixel. You should notice that most pixels have modeled values of approximately 0.09–0.11. Typically, MSAVI2 values within this range signal very sparsely vegetated or bare ground.
+4. Move the grey slider bar all the way to the left to view the entire island in 2024. You should notice the difference in color between pixels in 1990 and 2024. Most pixels in 2024 appear to be a color that represents modeled MSAVI2 values around 0.2, though some pixels in the island interior appear to be around 0.3. Click on some of the pixels to view the modeled MSAVI2 value for that pixel. You should notice that pixels along the coast have modeled values of approximately 0.20–0.25. Pixels within the island interior have modeled values around 0.30–0.35. Typically, MSAVI2 values within 0.2–0.3 signal growing vegetation, especially arid vegetation (such as dry shrublands). MSAVI2 values approaching 0.4 often signal moderately dense vegetation. Overall, you should notice that the values in 2024 are greater than the values in 1990, indicating denser vegetation at the end of the time series, relative to the start of the time series. The greatest MSAVI2 values currently occur in the island interior.
+
+```{r echo=FALSE, label="espanola-ivs-annual-values", out.width='100%', fig.align='center', fig.cap='Screenshot from *Island Vital Signs* showing model-predicted average annual vegetation values for Española in 1990 (left side of map) and 2024 (right side of map). Brighter-colored pixels in 2024 indicate greater MSAVI2 values in 2024, relative to 1990.'}
+knitr::include_graphics("images/figure8.3.1_espanola_ivs_annual_values_msavi2.png")
+```
+
+**(3) Visualizing accumulated change in MSAVI2:**
+
+1. Navigate to the module '2. Change Over Time'. In the module, make the following selections to see accumulated change in MSAVI2 on Española over the full time series:
+
+    + Island: Española (Ecuador)
+    + Metric: MSAVI2
+    + Trend Type: Pre-Intervention
+    + Probability Level: 85%
+    + Change Type: Accumulated
+
+    Española has no modeled eradication intervention, so the 'Pre-Intervention' trend type covers all years in the modeled time series (see Section \@ref(module-2-change-over-time)).
+
+2. Once you have made the selections, click 'Load map' to generate a map that displays the data. On the map, slide the grey slider bar back and forth to compare the number of pixels that were modeled (viewed by moving the grey slider bar all the way to the right) versus the number of pixels where the model predicts that there is at least an 85% probability of a directional trend (HPDI > 85%; viewed by moving the grey slider bar all the way to the left). You may notice that the maps look similar. This suggests that the model is confident about a directional trend in MSAVI2 across most of the island.
+3. Move the grey slider bar all the way to the left to view only the pixels where the model predicts at least 85% probability of a directional change. We will focus on this map when visualizing the data. Be sure to note the legend on the bottom right side of the map. On this map, brown pixels indicate an increasing trend in MSAVI2. You should notice that all pixels on the map of Española are brown. This suggests that MSAVI2 is increasing across the entire island from 1990–2024.
+4. Zoom in on the map to investigate spatial patterns of change in MSAVI2 on Española. You may notice areas with darker colored pixels, particularly in the interior of the island. These areas have the greatest change in MSAVI2 from 1990–2024, relative to other parts of the island.
+5. Click on one of the pixels in the interior part of the island to view predicted change plots for that location. The plots will show an increasing trend in MSAVI2. For many pixels in the interior of the island, accumulated change in MSAVI2 from 1990–2024 is predicted to be approximately 0.09–0.11.
+
+```{r echo=FALSE, label="espanola-ivs-msavi2-change", out.width='100%', fig.align='center', fig.cap='Screenshot from *Island Vital Signs* showing accumulated change in MSAVI2 on Española from 1990–2024 and the model-predicted time series for MSAVI2 within a pixel located at -1.38, -89.69 (latitude, longitude). MSAVI2 increased across most of the island within the time series.'}
+knitr::include_graphics("images/figure8.3.2_espanola_ivs_msavi_change.png")
+```
+
+**(4) Visualizing annual rates of change in MSAVI2:**
+
+1. Within the same module, keep all selections the same but adjust 'Change Type' to 'Annualized'. The map now shows the annual rate of change in MSAVI2 from 1990–2024. It is set up the same way as the accumulated change map in the previous step: pixels to the left of the slider bar are all modeled pixels, while pixels to the right of the slider bar are pixels where the model predicted at least an 85% probability of a directional change annually. Additionally, brown pixels indicate a positive annual rate of change, meaning MSAVI2 is increasing.
+2. Zoom in on the map to investigate spatial patterns of annual change. You should notice that the greatest annual rates of change are in the island interior, in the same locations where accumulated change was greatest. These are the areas on Española where MSAVI2 is increasing the fastest, at a rate of approximately 0.003/year.
+
+**(5) Alternative way to visualize where MSAVI2 is increasing:**
+
+1. Navigate to the module '3. Classified Change' and make the following selections to see an alternative method for visualizing where MSAVI2 increased across the full time series on Española:
+
+    + Island: Española (Ecuador)
+    + Metric: MSAVI2
+    + Question: Where is this metric increasing?
+    + Probability Level: 85%
+
+2. Once you have made the selections, click 'Load map' to generate a map that highlights pixels that meet the question requirements. This map will highlight pixels in yellow where the model predicts at least an 85% probability of an increasing trend during the full time series. You should notice that nearly the entire island is highlighted in yellow, indicating an increasing trend in MSAVI2 across most of the island.
+
+```{r echo=FALSE, label="espanola-ivs-msavi2-increase", out.width='100%', fig.align='center', fig.cap='Screenshot from *Island Vital Signs* showing areas on Española where MSAVI2 increased across the full time series (highlighted in yellow).'}
+knitr::include_graphics("images/figure8.3.3_espanola_ivs_msavi_increase.png")
+```
+
+**(6) Visualizing where MSAVI2 is high and increasing in the last 5 years of the time series:**
+
+1. Navigate to the module '4. Management Questions' and make the following selections to see areas where MSAVI2 is greatest and increasing in the last five years of the time series for Española:
+
+    + Island: Española (Ecuador)
+    + Question: Where is productivity high and increasing over the last 5 years?
+    + Probability Level: 85%
+
+2. Once you have made the selections, click 'Load map' to generate a map that highlights pixels that meet the question requirements. This map will highlight pixels in yellow where median productivity across the last 5 years is in the top 25% of median values for that island *and* where the model predicts at least an 85% probability of an increasing trend during the full time series. These are the areas where shrubs are likely to be the densest and most quickly growing.
+
+```{r echo=FALSE, label="espanola-ivs-high-increasing", out.width='100%', fig.align='center', fig.cap='Screenshot from *Island Vital Signs* showing areas on Española where MSAVI2 values were relatively high in the last five years of the time series *and* where MSAVI2 increased across the full time series.'}
+knitr::include_graphics("images/figure8.3.4_espanola_ivs_msavi_high_increasing.png")
+```
+
+**(7) Interpretation:**
+
+By visualizing data in all four modules on the *Island Vital Signs* application, we were able to notice that MSAVI2 increased across Española from 1990–2024. Accumulated change in MSAVI2 values increased by approximately 0.09–0.11, signaling increasing vegetative cover. The change in MSAVI2 values suggests a shift from an ecosystem dominated by bare ground to an arid ecosystem that is sparsely to moderately vegetated. The data reflect observed changes to Española's ecosystem as woody vegetation has rapidly expanded following the removal of goats and loss of giant tortoises ([Gibbs et al. 2014](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0110742)). Additionally, we found that MSAVI2 values are greatest in the interior of the island. This is also where MSAVI2 has increased the most and fastest across the time series. Many of the areas that land managers targeted for habitat management on Española overlapped with these areas with high and increasing MSAVI2 values.
