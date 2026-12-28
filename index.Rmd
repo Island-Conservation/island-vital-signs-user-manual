@@ -38,6 +38,8 @@ If you have questions about the *Island Vital Signs* project, you may reach out 
 + Dr. Joseph Sexton (terraPulse Inc.), Data Production - sexton@terrapulse.com or visit [terrapulse.com](https://terrapulse.com/)
 + Dr. Panshi Wang (terraPulse Inc.), Data Production - wang@terrapulse.com
 
+To be contacted by the *Island Vital Signs* team, please fill out [this form](https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=xdaEXfTZ_0GIawVs2CuodTTuBw24Jo1Fg-BYb0SvBYFUMDU4ODdQSFAxRDVHMEtZNTNZRlpEMEpHTi4u).
+
 ```{r echo=FALSE, label="contributor-logos", out.width='100%'}
 knitr::include_graphics("images/figure0.2_logos.jpg")
 ```
